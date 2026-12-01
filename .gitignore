@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+.env
+
+# Model weights and generated data
+*.pt
+*.pth
+*.onnx
+*.engine
+checkpoints/
+weights/
+runs/
+outputs/
+reconstructions/
+pointclouds/
+*.ply
+*.mp4
+*.mov
+*.avi
+
+# Android / Gradle
+.gradle/
+**/build/
+local.properties
+*.jks
+*.keystore
+
+# KiCad temporary / backup files
+*-backups/
+*.lck
+*.kicad_prl
+*.bak
+*.sch-bak
+*.pcb-bak
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
