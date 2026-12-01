@@ -1,0 +1,8 @@
+Subsystem,Component,Manufacturer,Part Number,Quantity,Key Specifications,Source URL,Status,Notes
+Flight Controller,MCU,STMicroelectronics,STM32H743VIT6,1,TBD,,Shown in supplied schematic screenshot,Confirm exact selected part and native project revision
+Sensors,IMU,TBD,TBD,1,TBD,,TBD,Confirm exact part number from schematic/BOM
+Sensors,Barometer,TBD,BMP280?,1,TBD,,To verify,Screenshot appears to show BMP280; verify against native schematic
+Power,4S LiPo battery,TBD,TBD,1,4S; capacity and discharge rating TBD,,Planned,Verify ratings against complete power budget
+Propulsion,Motor,TBD,TBD,4,TBD,,Planned,Enter exact motor model and ratings
+Propulsion,Custom propeller,TBD,TBD,4,TBD,,Design in progress,Record geometry and material
+Electronics,ESC,TBD,TBD,4,TBD,,Design in progress,Document ratings after validation
