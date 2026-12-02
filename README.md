@@ -40,7 +40,29 @@ Aero-MAP is therefore not just a drone build or an AI demo. It is an attempt to 
 | Propulsion | Motors and custom propeller design |
 | Energy | Planned 4S LiPo battery system; exact pack specifications to be documented |
 
-## 3. System architecture
+## 3. Visual walkthrough
+
+The following images are project progress captures. PCB screenshots are visual references, not substitutes for the editable KiCad design files. Reconstruction screenshots show experimental outputs, not a claim of dense or metrically validated mapping.
+
+### PCB layout and electronics
+
+| Board overview | Routing and placement |
+|---|---|
+| ![PCB layout overview](docs/media/pcb-layout-overview.webp) | ![PCB routing detail](docs/media/pcb-layout-routing-detail.webp) |
+
+| Board top view | Copper-layer view |
+|---|---|
+| ![PCB top view](docs/media/pcb-layout-top-view.webp) | ![PCB copper view](docs/media/pcb-layout-copper-view.webp) |
+
+### LingBot-Map reconstruction and visualization
+
+![Viser progressive reconstruction viewer](docs/media/lingbot-viser-progressive-view.webp)
+
+![Viser reconstruction scene](docs/media/lingbot-viser-scene-view.webp)
+
+![3D point-cloud reconstruction](docs/media/lingbot-3d-pointcloud.webp)
+
+## 4. System architecture
 
 The intended data flow is illustrated below. The exact division of processing between phone and host computer may evolve as the Android and reconstruction pipelines are integrated.
 
@@ -92,7 +114,7 @@ Captured video is sampled and processed by LingBot-Map. The current experimental
 
 The two paths are complementary: object detection provides semantic information about what appears in the image, while reconstruction estimates the scene's geometry and camera motion. A future integration can associate detections with reconstructed frames and spatial context; that association is a development goal, not a claim that it is already complete.
 
-## 4. 3D reconstruction — LingBot-Map
+## 5. 3D reconstruction — LingBot-Map
 
 LingBot-Map is the project's video-to-3D reconstruction component. The experiments focus on recovering scene structure from a sequence of images and visualizing how the reconstruction develops as the source video advances.
 
@@ -121,7 +143,7 @@ The Viser viewer is designed to connect the 2D source video with its 3D reconstr
 
 **Sampling limitation:** some current demonstrations use 20 reconstructed samples per video. A full-length source video can be played while the 3D reconstruction advances at those sampled positions. This is not the same as reconstructing every frame. Dense reconstruction requires additional inference over the intervening frames.
 
-## 5. Android camera, YOLO and sensor work
+## 6. Android camera, YOLO and sensor work
 
 The phone is intended to serve as the drone's visual sensing payload.
 
@@ -141,7 +163,7 @@ Camera switching is particularly relevant to the project's **KITTI-oriented data
 
 The goal is to improve dataset structure and capture quality for comparisons with driving/robotics datasets. Official compatibility requires checking the target dataset's exact file layout, calibration conventions, timestamp synchronization and sensor requirements. Aero-MAP does not claim official KITTI compliance at this stage.
 
-## 6. Custom drone hardware
+## 7. Custom drone hardware
 
 Aero-MAP includes a custom airframe and electronics effort rather than relying only on an off-the-shelf drone platform.
 
@@ -182,7 +204,7 @@ The propulsion system includes the selected motors, custom propeller design and 
 
 Do not assume that earlier component estimates are compatible with the current 4S direction without checking their ratings and datasheets.
 
-## 7. Repository structure
+## 8. Repository structure
 
 ```text
 Aero-MAP/
@@ -203,7 +225,7 @@ Aero-MAP/
 └── visualization/            # Viser viewer and reconstruction tools
 ```
 
-## 8. Development status
+## 9. Development status
 
 | Subsystem | Current status |
 |---|---|
@@ -223,7 +245,7 @@ Aero-MAP/
 
 Statuses should be updated when a feature is demonstrated, tested or validated. A screenshot of a design is not the same as a completed hardware test.
 
-## 9. Adding project files
+## 10. Adding project files
 
 To make the repository useful to other engineers, prefer original editable project files over screenshots alone.
 
@@ -242,7 +264,7 @@ Add scripts, configuration and reproducible instructions under `ai/` and `visual
 ### BOM
 Maintain [`bom/components.csv`](bom/components.csv). Use exact manufacturer part numbers and datasheet links where known. Use `TBD` for anything not yet confirmed.
 
-## 10. Safety, testing and responsible development
+## 11. Safety, testing and responsible development
 
 This is an engineering research project, not a flight-ready aircraft. Before any powered or flight testing, the relevant electrical, mechanical, firmware and operational systems require appropriate independent checks and controlled validation.
 
@@ -253,10 +275,10 @@ This is an engineering research project, not a flight-ready aircraft. Before any
 - Follow applicable local drone regulations and appropriate supervision.
 - Do not infer flight readiness from CAD renders, successful inference or an assembled prototype.
 
-## 11. Acknowledgements and references
+## 12. Acknowledgements and references
 
 Aero-MAP builds on external software, models, datasets and engineering references. Upstream projects and their licenses should be cited in the relevant subsystem documentation as integrations are finalized. In particular, document the versions and sources used for LingBot-Map, YOLO/ONNX Runtime and Android camera APIs.
 
-## 12. License
+## 13. License
 
 No repository-wide license has been selected yet. Until a license is added, the contents remain subject to their respective rights holders; public visibility does not automatically grant permission to reuse the code, designs or media.
