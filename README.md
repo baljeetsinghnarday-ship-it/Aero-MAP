@@ -1,168 +1,262 @@
-# AeroMap
+<div align="center">
 
-**A phone-powered aerial perception and 3D mapping platform.**
+# Aero-MAP
 
-AeroMap is an experimental drone platform built around a smartphone-mounted sensing payload. The phone captures video and sensor data; computer-vision and 3D-reconstruction software process that data into information about the surrounding environment.
+### A smartphone-powered aerial perception, 3D reconstruction & custom drone platform
 
-The project brings together four engineering areas:
+**Phone as the sensing payload. AI as the perception layer. LingBot-Map as the 3D reconstruction engine. Custom hardware as the platform.**
 
-1. **Smartphone perception** — Android camera capture, camera switching, GPS and motion-sensor data, and YOLO-based human/object detection.
-2. **3D reconstruction** — LingBot-Map experiments that estimate scene geometry and camera motion from video.
-3. **Airframe and propulsion** — custom airframe, phone mount, landing gear, motors, propellers and battery system.
-4. **Custom electronics** — flight-controller, ESC and power-electronics design, PCB layout and firmware.
+[![Repository](https://img.shields.io/badge/Project-Aero--MAP-1f6feb?style=for-the-badge)](https://github.com/baljeetsinghnarday-ship-it/Aero-MAP)
+[![Status](https://img.shields.io/badge/Status-Research%20%26%20Development-orange?style=for-the-badge)](#development-status)
 
-> **Status:** Research and development. Individual subsystems are at different stages; this repository records design work, experiments and validation as they progress. It does not claim the aircraft is flight-ready.
+</div>
 
-## System concept
+---
+
+## 1. What is Aero-MAP?
+
+Aero-MAP is an experimental drone project that combines a **smartphone-mounted camera and sensor system**, **on-device object detection**, **video-based 3D scene reconstruction**, and a **custom-designed aerial platform**.
+
+The central idea is to use a phone carried by the drone as a capable sensing unit. The phone captures the environment; an Android perception pipeline detects people and other objects; and video can be processed by **LingBot-Map** to estimate depth, camera motion and a 3D representation of the scene.
+
+Alongside the software, the project includes the design of the drone itself: its airframe, phone mount, custom PCB, flight-controller electronics, ESCs, propulsion components, propellers and battery power system.
+
+Aero-MAP is therefore not just a drone build or an AI demo. It is an attempt to bring together **mobile computer vision, 3D reconstruction, embedded electronics, PCB design, mechanical CAD and aerial robotics** in one documented engineering project.
+
+> **Project status:** Research and development. The software, PCB, mechanical design and propulsion subsystems are evolving independently. This repository documents the work and does not represent the aircraft as flight-ready, certified or validated for flight.
+
+## 2. Project at a glance
+
+| Area | Role in Aero-MAP |
+|---|---|
+| Smartphone payload | Captures video and available camera/sensor metadata |
+| Android perception | YOLO-based human and general object detection |
+| 3D reconstruction | LingBot-Map estimates scene depth and camera poses from video |
+| Camera experimentation | Camera switching and calibration work for improved capture and KITTI-oriented datasets |
+| Visualization | Viser displays video alongside progressive 3D reconstruction |
+| Airframe | Custom drone structure and smartphone mounting |
+| Flight-controller PCB | Custom electronics design, MCU, sensors and supporting circuits |
+| ESCs and power | Electronic speed-control and battery/power subsystem design |
+| Propulsion | Motors and custom propeller design |
+| Energy | Planned 4S LiPo battery system; exact pack specifications to be documented |
+
+## 3. System architecture
+
+The intended data flow is illustrated below. The exact division of processing between phone and host computer may evolve as the Android and reconstruction pipelines are integrated.
 
 ```text
- Smartphone mounted on airframe
-              |
-              v
-    Android camera + sensors
-              |
-      Video / timestamps
-       GPS / IMU data
-              |
-       +------+------+
-       |             |
-       v             v
-  YOLO detection   LingBot-Map
-  people/objects   3D reconstruction
-       |             |
-       +------+------+
-              |
-              v
-  Scene understanding, depth,
-  camera poses and 3D outputs
+                  AERO-MAP AIRFRAME
+                         |
+                Smartphone payload
+                         |
+             +-----------+-----------+
+             |                       |
+        Phone cameras           Phone sensors
+             |                 GPS / IMU / time
+             |                       |
+             +-----------+-----------+
+                         |
+                 Android application
+                         |
+              +----------+-----------+
+              |                      |
+              v                      v
+        YOLO inference         Video + metadata
+        human detection              |
+        object detection             v
+                              LingBot-Map pipeline
+                              depth + camera poses
+                              3D reconstruction
+                                      |
+                                      v
+                               Point-cloud output
+                                      |
+                                      v
+                              Viser visualization
+                         video + progressive 3D scene
+
+       CUSTOM DRONE HARDWARE
+       Airframe | Phone mount | Flight controller | ESCs
+       Motors | Propellers | Power distribution | 4S LiPo
 ```
 
-The long-term objective is to connect the perception pipeline with a custom-designed aerial platform and a repeatable data-capture workflow.
+### The two main perception paths
 
-## Subsystems
+**A. Android object-detection path**
 
-### Android sensing and perception
-- Video capture from the smartphone.
-- Switching between available phone cameras.
-- Camera metadata and calibration.
-- Timestamp alignment between camera frames and motion sensors.
-- GPS and sensor-data capture.
-- YOLO-based human and object detection.
-- Export of captured data for offline processing.
+The Android application is intended to use the phone camera to detect people and other objects. The project includes a YOLO-based Android port with inference work in Kotlin and ONNX Runtime. The current prototype status and supported input modes should be recorded as they are expanded; early demonstrations have included static-image inference.
 
-### 3D reconstruction — LingBot-Map
-The current research workflow includes frame extraction, LingBot-Map inference, camera-pose decoding, camera-to-world trajectory generation, depth-based point-cloud generation and Viser visualization.
+**B. LingBot-Map reconstruction path**
 
-### Camera switching and KITTI-oriented capture
-AeroMap investigates switching between phone cameras to improve visual coverage and to explore KITTI-compatible data capture.
+Captured video is sampled and processed by LingBot-Map. The current experimental workflow includes frame preparation, model inference, pose decoding, camera-to-world trajectory generation, depth-based point-cloud construction and 3D visualization.
 
-Capture records should preserve, where available:
-- Camera identity and image dimensions.
-- Frame timestamps and timestamp convention.
-- Camera calibration/intrinsics.
-- Camera-to-IMU timing information.
-- GPS and other sensor metadata.
+The two paths are complementary: object detection provides semantic information about what appears in the image, while reconstruction estimates the scene's geometry and camera motion. A future integration can associate detections with reconstructed frames and spatial context; that association is a development goal, not a claim that it is already complete.
 
-**KITTI compatibility is an engineering objective, not a claim of official KITTI compliance.** Compatibility depends on the target dataset format, calibration, synchronization and metadata requirements.
+## 4. 3D reconstruction — LingBot-Map
 
-### Airframe and mechanical design
-- Airframe CAD.
-- Smartphone mount.
+LingBot-Map is the project's video-to-3D reconstruction component. The experiments focus on recovering scene structure from a sequence of images and visualizing how the reconstruction develops as the source video advances.
+
+The current workflow has been exercised on multiple example videos, including driving footage, LingBot World scenes, a French monument sequence and an indoor walkthrough.
+
+### Reconstruction pipeline
+
+1. **Video input:** load a source video and inspect its frame count, dimensions and frame rate.
+2. **Frame sampling:** select frames for inference and preserve their correspondence to the source video.
+3. **Model inference:** run LingBot-Map to obtain pose encodings, depth and confidence predictions.
+4. **Pose decoding:** decode the pose representation into camera-to-world extrinsics and camera intrinsics.
+5. **Point-cloud generation:** project valid depth pixels into 3D and transform them into the world coordinate system.
+6. **Visualization:** display the source video and the accumulated 3D reconstruction in Viser.
+
+The pose-decoding workflow uses the model's camera-to-world output directly. Coordinate conventions and calibration assumptions are important and should remain documented alongside any future changes.
+
+### Progressive Viser viewer
+
+The Viser viewer is designed to connect the 2D source video with its 3D reconstruction. Its intended interface includes:
+
+- A scene selector for switching between reconstruction sequences.
+- Video playback and frame navigation.
+- A 3D point-cloud view that accumulates reconstructed samples.
+- A relationship between the video timeline and the corresponding reconstruction samples.
+- A public development view through a Cloudflare tunnel when the notebook session is running.
+
+**Sampling limitation:** some current demonstrations use 20 reconstructed samples per video. A full-length source video can be played while the 3D reconstruction advances at those sampled positions. This is not the same as reconstructing every frame. Dense reconstruction requires additional inference over the intervening frames.
+
+## 5. Android camera, YOLO and sensor work
+
+The phone is intended to serve as the drone's visual sensing payload.
+
+### Planned and ongoing capabilities
+
+- Capture video from the phone's available cameras.
+- Switch between camera modules and compare their usefulness for different scenes.
+- Run YOLO-based detection for people and other objects.
+- Record frame timestamps and camera metadata.
+- Capture available GPS and motion-sensor data.
+- Preserve calibration information and camera identity with each capture.
+- Transfer or export video and metadata for reconstruction and analysis.
+
+Camera switching is particularly relevant to the project's **KITTI-oriented data-capture experiments**. Different camera modules can have different fields of view, calibration and image characteristics, so each capture should retain the camera identity and its calibration.
+
+### KITTI-oriented does not automatically mean KITTI-compliant
+
+The goal is to improve dataset structure and capture quality for comparisons with driving/robotics datasets. Official compatibility requires checking the target dataset's exact file layout, calibration conventions, timestamp synchronization and sensor requirements. Aero-MAP does not claim official KITTI compliance at this stage.
+
+## 6. Custom drone hardware
+
+Aero-MAP includes a custom airframe and electronics effort rather than relying only on an off-the-shelf drone platform.
+
+### Mechanical design
+
+The mechanical work includes:
+
+- Drone frame and component layout.
+- Smartphone mounting arrangement.
+- Camera clearance and field-of-view considerations.
 - Landing gear.
-- Custom propeller CAD and exports.
-- Assembly references and renders.
+- Motor and propulsion mounting.
+- Custom propeller design and associated CAD.
 
-### Custom electronics
-The supplied design screenshots show a PCB layout and schematic pages featuring an STM32H743VIT6-labelled MCU block, sensor circuitry and power-conversion sections. Exact fitted components, connectivity, revision and validation status must be confirmed against the native KiCad project.
+The phone is a significant payload, so mass, mounting stiffness, vibration, balance and camera visibility are important design constraints. CAD images and native editable files should be added as the design develops.
 
-### Propulsion and power
-Documentation will cover motor specifications, custom propeller design, ESC design/interface, battery specifications and power distribution. The planned battery is a **4S LiPo**; capacity, discharge rating and electrical compatibility must be recorded from the selected parts and verified design.
+### Flight-controller PCB
 
-## Repository layout
+The supplied PCB and schematic screenshots show a densely routed board and schematic pages with an **STM32H743VIT6-labelled MCU**, sensor circuitry and power-conversion sections. These screenshots are visual references; the native KiCad project is the source of truth for exact nets, parts, footprints and board revisions.
+
+The hardware documentation should include:
+
+- Native KiCad project, schematic and PCB files.
+- MCU and sensor part numbers.
+- Power-tree and regulator details.
+- Connector and pinout documentation.
+- Programming/debug interfaces.
+- ERC and DRC reports.
+- Board revision history and test results.
+
+### ESC and power subsystem
+
+The project also includes work on custom ESC and power electronics. The repository will keep the ESC design separate from the flight-controller design so that schematics, layouts, firmware/interfaces, component choices and validation records can be tracked independently.
+
+### Propulsion and battery
+
+The propulsion system includes the selected motors, custom propeller design and ESC interface. A **4S LiPo battery** is the current battery-system direction. The exact battery capacity, discharge rating, connector, current budget and compatibility with the selected motors, ESCs and regulators must be recorded from the actual component choices and verified design.
+
+Do not assume that earlier component estimates are compatible with the current 4S direction without checking their ratings and datasheets.
+
+## 7. Repository structure
 
 ```text
 Aero-MAP/
-├── android/                 # Android camera, sensing and YOLO integration
-├── ai/                      # LingBot-Map and perception experiments
-├── bom/                     # Bill of materials
-├── datasets/                # Capture formats and dataset documentation
-├── docs/                    # Architecture, design notes and experiments
+├── android/                  # Android camera, sensors and YOLO application
+├── ai/                       # LingBot-Map and perception experiments
+├── bom/                      # Bill of materials (CSV)
+├── datasets/                 # Capture formats, calibration and metadata
+├── docs/
+│   ├── architecture/         # System architecture and data flow
+│   ├── hardware/             # PCB and electronics documentation
+│   └── media/                # Project images and visual references
 ├── hardware/
-│   ├── flight-controller/   # KiCad project, schematic and PCB
-│   ├── esc/                 # ESC design and documentation
-│   └── power-management/    # Power circuitry and distribution
-├── mechanical/              # Airframe, phone mount and landing gear
-├── propulsion/              # Motors, propellers and battery
-└── visualization/           # Viser viewer and reconstruction tools
+│   ├── flight-controller/    # Flight-controller KiCad source
+│   ├── esc/                  # ESC design
+│   └── power-management/     # Battery input and power distribution
+├── mechanical/               # Airframe, phone mount and landing gear
+├── propulsion/               # Motors, propellers and battery
+└── visualization/            # Viser viewer and reconstruction tools
 ```
 
-## Getting started
+## 8. Development status
 
-This repository is an engineering workspace and documentation hub. Subsystems may have separate environments and setup instructions.
-
-1. Read this overview and the subsystem documentation.
-2. Review the native flight-controller schematic and PCB files.
-3. Review mechanical CAD and the smartphone mount.
-4. Set up the Android camera-capture and YOLO workflow.
-5. Set up LingBot-Map using its upstream installation instructions.
-6. Inspect reconstruction outputs with the visualization tools.
-
-## Hardware source files
-
-For the KiCad flight-controller project, commit the native editable files:
-- `.kicad_pro`
-- `.kicad_sch`
-- `.kicad_pcb`
-- Custom symbol and footprint libraries, if used.
-- BOM export and revision-specific ERC/DRC reports.
-
-Screenshots are useful for the project overview and design history, but they do not replace editable source files.
-
-## Bill of materials
-
-The starter BOM is [bom/components.csv](bom/components.csv). Record the manufacturer, exact part number, quantity, ratings, source and status. Mark unverified values as `TBD` rather than guessing.
-
-## Safety and validation
-
-AeroMap is a research and engineering project. Validate hardware and software in controlled, appropriate test conditions before any operation.
-
-- Verify electrical ratings, polarity, connectors and power distribution before applying power.
-- Have mechanical assemblies and propeller integrity reviewed before powered testing.
-- Document firmware, ESC and flight-controller configuration changes.
-- CAD fit checks, simulation and bench tests do not establish flight readiness.
-- Follow applicable local rules and appropriate supervision for drone operation.
-
-This repository does not claim that the aircraft is flight-ready or certified.
-
-## Development status
-
-| Area | Status |
+| Subsystem | Current status |
 |---|---|
-| LingBot-Map multi-video reconstruction experiments | In progress |
-| Viser multi-scene visualization | In progress |
-| Android YOLO integration | In progress |
-| Camera switching and capture metadata | In progress |
-| Flight-controller PCB | Design in progress |
-| ESC electronics | To be consolidated/documented |
-| Airframe and smartphone mount | CAD in progress |
-| Custom propeller | Design in progress |
-| 4S LiPo power system | Selection/integration to be documented |
-| End-to-end integration | Planned |
+| LingBot-Map inference experiments | Working experimental pipeline |
+| Multi-video reconstruction | Five video sequences processed in the current experiment |
+| Camera-pose decoding and point-cloud generation | Implemented for the current reconstruction workflow |
+| Viser progressive viewer | Under active development |
+| Android YOLO port | Prototype; integration and testing ongoing |
+| Phone camera switching | Experimental work / calibration to be documented |
+| GPS and camera/IMU metadata | Integration work to be documented |
+| Flight-controller PCB | PCB and schematic design in progress |
+| ESC design | To be consolidated with native source and validation |
+| Airframe and phone mount | Mechanical design in progress |
+| Custom propeller | Design work in progress |
+| 4S LiPo system | Planned; exact pack and power compatibility to be verified |
+| Full end-to-end integration | Future milestone |
 
-Update this table as evidence changes. Prefer test logs, measurements, screenshots and revision IDs over broad claims.
+Statuses should be updated when a feature is demonstrated, tested or validated. A screenshot of a design is not the same as a completed hardware test.
 
-## Data and repository hygiene
+## 9. Adding project files
 
-- Keep source CAD and source code alongside their documentation.
-- Avoid committing model checkpoints, large raw videos and generated reconstruction files.
-- Store large datasets and model weights externally and document how to obtain them.
-- Never commit API keys, passwords, access tokens or private credentials.
-- Credit upstream software, model authors, datasets and third-party references as they are integrated.
+To make the repository useful to other engineers, prefer original editable project files over screenshots alone.
 
-## Acknowledgements
+### KiCad
+Add the relevant `.kicad_pro`, `.kicad_sch`, `.kicad_pcb` files, custom libraries and a BOM export under `hardware/flight-controller/` or the matching hardware folder.
 
-Upstream projects, model authors, datasets and hardware references will be credited here as they are integrated and verified.
+### Mechanical CAD
+Add native CAD files and neutral exports (such as STEP) under `mechanical/`. Include units, revision and material assumptions.
 
-## License
+### Android
+Add the Android Studio project under `android/`, with setup instructions, tested Android/device versions and model details. Do not commit signing keys or local credentials.
 
-No license has been selected yet. Until a license is added, all rights are reserved by the respective copyright holders; do not assume this repository grants permission to reuse its contents.
+### AI and reconstruction
+Add scripts, configuration and reproducible instructions under `ai/` and `visualization/`. Keep large checkpoints, raw videos and generated point clouds out of ordinary Git history; link to external storage or releases when needed.
+
+### BOM
+Maintain [`bom/components.csv`](bom/components.csv). Use exact manufacturer part numbers and datasheet links where known. Use `TBD` for anything not yet confirmed.
+
+## 10. Safety, testing and responsible development
+
+This is an engineering research project, not a flight-ready aircraft. Before any powered or flight testing, the relevant electrical, mechanical, firmware and operational systems require appropriate independent checks and controlled validation.
+
+- Verify component ratings and power-system compatibility from datasheets.
+- Review PCB fabrication outputs and electrical checks for each board revision.
+- Treat propeller and motor assemblies as hazardous during powered testing.
+- Keep software, firmware and hardware revisions traceable.
+- Follow applicable local drone regulations and appropriate supervision.
+- Do not infer flight readiness from CAD renders, successful inference or an assembled prototype.
+
+## 11. Acknowledgements and references
+
+Aero-MAP builds on external software, models, datasets and engineering references. Upstream projects and their licenses should be cited in the relevant subsystem documentation as integrations are finalized. In particular, document the versions and sources used for LingBot-Map, YOLO/ONNX Runtime and Android camera APIs.
+
+## 12. License
+
+No repository-wide license has been selected yet. Until a license is added, the contents remain subject to their respective rights holders; public visibility does not automatically grant permission to reuse the code, designs or media.
