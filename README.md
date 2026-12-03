@@ -288,7 +288,7 @@ Add the Android Studio project under `android/`, with setup instructions, tested
 Add scripts, configuration and reproducible instructions under `ai/` and `visualization/`. Keep large checkpoints, raw videos and generated point clouds out of ordinary Git history; link to external storage or releases when needed.
 
 ### BOM
-Maintain [`bom/components.csv`](bom/components.csv). Use exact manufacturer part numbers and datasheet links where known. Use `TBD` for anything not yet confirmed.
+The current consolidated list is [`docs/bom/aeromap-master-bom.csv`](docs/bom/aeromap-master-bom.csv). Open questions and unresolved conflicts are tracked in [`docs/bom/README.md`](docs/bom/README.md). The downloadable multi-sheet workbook can be generated from the source spreadsheets; keep exact manufacturer part numbers and mark unconfirmed values as `TBD`.
 
 ## 11. Safety, testing and responsible development
 
