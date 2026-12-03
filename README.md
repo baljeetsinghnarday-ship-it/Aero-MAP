@@ -62,6 +62,28 @@ The following images are project progress captures. PCB screenshots are visual r
 
 ![3D point-cloud reconstruction](docs/media/lingbot-3d-pointcloud.webp)
 
+### Android perception research: UrbanOmniDetect
+
+![UrbanOmniDetect framework overview](docs/media/urban-omni-detect-framework.webp)
+
+The Android detection work draws on **UrbanOmniDetect / UrbanOmniDetect-2**, a research framework presented in the supplied project reference as *“Calibration-Free View-Agnostic Monocular 3D Object Detection for Urban Scenes.”* The reference identifies the Columbia University AIDL Lab and lists the CVPR 2026 DriveX Workshop (Oral).
+
+The Aero-MAP Android effort is a separate adaptation/porting effort intended to bring YOLO-based human and general object detection into an Android workflow using Kotlin and ONNX Runtime. The upstream research framework and the Android implementation should not be treated as identical: the Android port's supported features, model weights, input pipeline and performance need to be documented and tested independently.
+
+**Upstream attribution and licensing:** the supplied reference displays an AGPL-3.0 license badge. Before redistributing adapted source code or model assets, preserve the upstream attribution, include the applicable license and notices, and review the upstream repository's exact terms. Add the canonical upstream project URL here when the source repository is finalized.
+
+### Smartphone enclosure / mounting CAD
+
+![Smartphone enclosure CAD concept](docs/media/smartphone-enclosure-cad.webp)
+
+This CAD image records the smartphone enclosure/case concept being explored for the phone payload. The phone is a key sensing component, so the mount/enclosure must account for camera openings, access to relevant ports and controls, retention, vibration, mass and the camera's unobstructed field of view. This image is a design reference, not evidence of a completed or flight-tested mount.
+
+### Design notes
+
+![Aero-MAP handwritten development notes](docs/media/aeromap-development-notes.webp)
+
+A snapshot of handwritten project notes is included as part of the development log. It is retained as a progress artifact; any decisions taken from it should also be transferred into the relevant subsystem documentation so they remain searchable and unambiguous.
+
 ## 4. System architecture
 
 The intended data flow is illustrated below. The exact division of processing between phone and host computer may evolve as the Android and reconstruction pipelines are integrated.
@@ -168,6 +190,10 @@ The goal is to improve dataset structure and capture quality for comparisons wit
 Aero-MAP includes a custom airframe and electronics effort rather than relying only on an off-the-shelf drone platform.
 
 ### Mechanical design
+
+The initial drone design used as a starting point was publicly available on **Autodesk Tinkercad**. Aero-MAP should distinguish the original public reference model from the project's own adaptations, component integration, phone mounting, electronics packaging and subsequent CAD work. The original Tinkercad model's creator and exact model URL should be credited here once confirmed; the base airframe should not be presented as an entirely original design.
+
+The smartphone enclosure/case is a separate CAD workstream for fitting the phone as the sensing payload.
 
 The mechanical work includes:
 
@@ -277,7 +303,9 @@ This is an engineering research project, not a flight-ready aircraft. Before any
 
 ## 12. Acknowledgements and references
 
-Aero-MAP builds on external software, models, datasets and engineering references. Upstream projects and their licenses should be cited in the relevant subsystem documentation as integrations are finalized. In particular, document the versions and sources used for LingBot-Map, YOLO/ONNX Runtime and Android camera APIs.
+Aero-MAP builds on external software, models, datasets and engineering references. The project will credit the original Tinkercad drone model creator and link the exact public model once that URL is recorded. The Android perception work references UrbanOmniDetect / UrbanOmniDetect-2; the supplied project reference displays AGPL-3.0, so upstream attribution and license obligations must be preserved when distributing adapted code or assets.
+
+Also document the versions and sources used for LingBot-Map, YOLO/ONNX Runtime, Android camera APIs and any third-party CAD components. A public reference model is not automatically public domain; follow its stated license and attribution requirements.
 
 ## 13. License
 
