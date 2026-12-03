@@ -1,0 +1,68 @@
+Subsystem,Item,Quantity,Unit price INR,Line total INR,Manufacturer part,Manufacturer,Supplier part,Supplier,Status,Notes,Source
+Propulsion,A2212 1000KV BLDC motors,4,370.52,,,,,Zbotic,Proposed,"Soldered-connector variant, includes prop adapter + X mount.",drone_bom_estimate.xlsx
+Propulsion,Orange HD 1045 ABS propellers (pairs),2,90.3,,,,,Zbotic,Proposed,"2 pairs covers a quad; 1 CW + 1 CCW per pair.",drone_bom_estimate.xlsx
+Power,Hilldow 11.1V 5200mAh 3S LiPo battery,1,2878,,,,,Robu,Verification pending,"Stand-in price: Orange 11.1V 5200mAh 40C 3S; conflicts with current 4S project requirement.",drone_bom_estimate.xlsx
+Power,XT60 PDB with 5V and 12V BEC,1,290,,,,,Robodo,Proposed; review pending,,drone_bom_estimate.xlsx
+Control,ReadyToSky F7 F722 flight controller,1,3499,,,,,Indian Hobby Center,Proposed,"Listing showed out of stock; older estimate only.",drone_bom_estimate.xlsx
+Control,SimonK 30A ESC,4,418.95,,,,,Zbotic,Proposed; review pending,"Discrete ESC estimate; confirm relationship to custom ESC design.",drone_bom_estimate.xlsx
+Communication,Raytac AN54LV-15 BLE module,1,390,,,,,DigiKey,Proposed,"Bare SMD module; shipping and duty may dominate cost.",drone_bom_estimate.xlsx
+Communication,Proteus-IV development board,1,0,,,,,Already owned,Existing / available,No purchase needed.,drone_bom_estimate.xlsx
+Charging,IMAX B3 Pro 2S/3S charger,1,499,,,,,Probots,Verification pending,"Old estimate is 2S/3S only; not suitable for the stated 4S battery.",drone_bom_estimate.xlsx
+Structure,Custom-designed frame,1,0,,,,,Printed in-house,In design,Material cost included in PLA lines in source estimate.,drone_bom_estimate.xlsx
+Structure,3D-printed landing gear (set),1,0,,,,,Printed in-house,To be printed,,drone_bom_estimate.xlsx
+Printing,Black PLA filament (spool),1,962,,,,,Aryabot,Planned,"Supplier note in source sheet says Orange ePLA black; verify description.",drone_bom_estimate.xlsx
+Printing,Orange PLA filament (spool),1,765,,,,,Robocraze,Planned,,drone_bom_estimate.xlsx
+Electrical,Wiring and connectors (set),1,712.72,,,,,Zbotic,Required,"14AWG red/black wire, connectors and heat-shrink per estimate.",drone_bom_estimate.xlsx
+Tools,Soldering iron (60W adjustable kit),1,1322,,,,,Amazon.in,Approximate budget allowance,"Estimated price; recheck before purchase.",drone_bom_estimate.xlsx
+Tools,Solder wire 60/40 1mm 50g,1,125,,,,,Robodo,Added,,drone_bom_estimate.xlsx
+Accessories,Battery straps 20cm,2,38,,,,,Robu,Planned,,drone_bom_estimate.xlsx
+Accessories,Cable ties pack of 100,1,113,,,,,FlyRobo,Planned,,drone_bom_estimate.xlsx
+Accessories,Heat-shrink tubing assorted kit,1,299,,,,,Robodo,Planned,,drone_bom_estimate.xlsx
+Flight controller PCB,100nF capacitors,24,,,,,,,PCB BOM — verify current revision,"Designators C1,C2,C5,C6,C7,C8,C10,C12,C13,C16,C17,C18,C20,C21,C22,C23,C24,C25,C27,C31,C34,C38,C41,C46; C0603.",PCB spreadsheet
+Flight controller PCB,10uF capacitors,2,,,CGA0603X5R476M6R3JT,HRE,C6119831,LCSC,PCB BOM — verify current revision,"C3,C4; C0603.",PCB spreadsheet
+Flight controller PCB,2.2uF capacitors,3,,,,,,,PCB BOM — verify current revision,"C9,C14,C19; C0603.",PCB spreadsheet
+Flight controller PCB,22pF capacitors,2,,,,,,,PCB BOM — verify current revision,"C11,C15; C0603.",PCB spreadsheet
+Flight controller PCB,10uF capacitors,9,,,,,,,PCB BOM — verify current revision,"C26,C29,C30,C32,C33,C36,C37,C39,C40; C0603.",PCB spreadsheet
+Flight controller PCB,1uF capacitors,6,,,,,,,PCB BOM — verify current revision,"C28,C35,C42,C43,C44,C45; C0603.",PCB spreadsheet
+Flight controller PCB,GH1.25 4-pin connector,2,,,ZX-GH1.25-4PWT,Megastar,C46533577,LCSC,PCB BOM — verify current revision,"CN1,CN2.",PCB spreadsheet
+Flight controller PCB,GH1.25 10-pin connector,2,,,ZX-GH1.25-10PLT,Megastar,C46970433,LCSC,PCB BOM — verify current revision,"CN3,CN9.",PCB spreadsheet
+Flight controller PCB,GH1.25 4-pin connector,1,,,ZX-GH1.25-4PLT,Megastar,C46970427,LCSC,PCB BOM — verify current revision,"CN4.",PCB spreadsheet
+Flight controller PCB,GH1.25 5-pin connector,1,,,HC-GH1.25-5PLT,HC,C53151909,LCSC,PCB BOM — verify current revision,"CN5.",PCB spreadsheet
+Flight controller PCB,GH1.25 6-pin connector,4,,,ZX-GH1.25-6PLT,Megastar,C46970429,LCSC,PCB BOM — verify current revision,"CN6,CN7,CN8,CN10.",PCB spreadsheet
+Flight controller PCB,SS56 diode,1,,,SS56,MDD,C65009,LCSC,PCB BOM — verify current revision,"D1.",PCB spreadsheet
+Flight controller PCB,SMFJ26CA TVS diode,1,,,SMFJ26CA,RUILON,C434860,LCSC,PCB BOM — verify current revision,"D2.",PCB spreadsheet
+Flight controller PCB,10uH inductor,2,,,TMPC0402HP-100MG-Z02,TAI-TECH,C305203,LCSC,PCB BOM — verify current revision,"L1,L2.",PCB spreadsheet
+Flight controller PCB,ME6211C33M5G-N LDO,2,,,ME6211C33M5G-N,MICRONE,C82942,LCSC,PCB BOM — verify current revision,"LDO1,LDO2.",PCB spreadsheet
+Flight controller PCB,0603 red LED,1,,,"LED灯 0603",,C9900014849,LCSC,PCB BOM — verify current revision,"LED1.",PCB spreadsheet
+Flight controller PCB,0603 green LED,1,,,"LED灯 0603",,C9900014849,LCSC,PCB BOM — verify current revision,"LED2.",PCB spreadsheet
+Flight controller PCB,0603 blue LED,1,,,"LED灯 0603",,C9900014849,LCSC,PCB BOM — verify current revision,"LED3.",PCB spreadsheet
+Flight controller PCB,S9014 transistor,1,,,S9014,CJ,C2148,LCSC,PCB BOM — verify current revision,"Q1.",PCB spreadsheet
+Flight controller PCB,1k resistor,6,,,,,,,PCB BOM — verify current revision,"R1,R3,R4,R8,R20,R29; R0603.",PCB spreadsheet
+Flight controller PCB,75 ohm resistor,2,,,,,,,PCB BOM — verify current revision,"R2,R6; R0603.",PCB spreadsheet
+Flight controller PCB,10k resistor,13,,,,,,,PCB BOM — verify current revision,"R5,R7,R9,R10,R11,R12,R13,R30,R31,R32,R33,R34,R35; R0603.",PCB spreadsheet
+Flight controller PCB,41.2k resistor,2,,,,,,,PCB BOM — verify current revision,"R14,R21; R0603.",PCB spreadsheet
+Flight controller PCB,1M resistor,2,,,,,,,PCB BOM — verify current revision,"R15,R22; R0603.",PCB spreadsheet
+Flight controller PCB,9.53k resistor,1,,,,,,,PCB BOM — verify current revision,"R16; R0603.",PCB spreadsheet
+Flight controller PCB,51k resistor,3,,,,,,,PCB BOM — verify current revision,"R17,R18,R24; R0603.",PCB spreadsheet
+Flight controller PCB,20 ohm resistor,2,,,,,,,PCB BOM — verify current revision,"R19,R25; R0603.",PCB spreadsheet
+Flight controller PCB,7.68k resistor,1,,,,,,,PCB BOM — verify current revision,"R23; R0603.",PCB spreadsheet
+Flight controller PCB,5.1k resistor,2,,,,,,,PCB BOM — verify current revision,"R26,R27; R0603.",PCB spreadsheet
+Flight controller PCB,120 ohm resistor,1,,,,,,,PCB BOM — verify current revision,"R28; R0603.",PCB spreadsheet
+Flight controller PCB,TS-1088-AR02016 switch,1,,,TS-1088-AR02016,XUNPU,C720477,LCSC,PCB BOM — verify current revision,"SW1.",PCB spreadsheet
+Flight controller PCB,AT7456E,1,,,AT7456E,杭州中科微,C82351,LCSC,PCB BOM — verify current revision,"U1; TSSOP-28.",PCB spreadsheet
+Flight controller PCB,STM32H743VIT6 MCU,1,,,STM32H743VIT6,ST,C529058,LCSC,PCB BOM — verify current revision,"U2; LQFP-100.",PCB spreadsheet
+Flight controller PCB,MPU6500 IMU,2,,,MPU-6500,TDK InvenSense,C50278,LCSC,PCB BOM — verify current revision,"U3,U4; two devices listed in source.",PCB spreadsheet
+Flight controller PCB,QMC5883P magnetometer,1,,,QMC5883P,QST,C2847467,LCSC,PCB BOM — verify current revision,"U5.",PCB spreadsheet
+Flight controller PCB,SPL06-001 pressure sensor,1,,,SPL06-001,Goertek,C2684428,LCSC,PCB BOM — verify current revision,"U6.",PCB spreadsheet
+Flight controller PCB,MP9943GQ-Z,2,,,MP9943GQ-Z,MPS,C477821,LCSC,PCB BOM — verify current revision,"U7,U8.",PCB spreadsheet
+Flight controller PCB,TJA1051TK/3 CAN transceiver,1,,,"TJA1051TK/3,118",NXP,C124020,LCSC,PCB BOM — verify current revision,"U9.",PCB spreadsheet
+Flight controller PCB,BX-SH1.0 6-pin connector,2,,,BX-SH1.0-6PWT,Bossie,C18077912,LCSC,PCB BOM — verify current revision,"U10,U15.",PCB spreadsheet
+Flight controller PCB,HYCW103-TF08-375B,1,,,HYCW103-TF08-375B,华宇创,C2962028,LCSC,PCB BOM — verify current revision,"U11.",PCB spreadsheet
+Flight controller PCB,BX-SH1.0 4-pin connector,1,,,BX-SH1.0-4PWT,Bossie,C18077910,LCSC,PCB BOM — verify current revision,"U12.",PCB spreadsheet
+Flight controller PCB,BX-SH1.0 5-pin connector,1,,,BX-SH1.0-5PWT,Bossie,C18077911,LCSC,PCB BOM — verify current revision,"U13.",PCB spreadsheet
+Flight controller PCB,2.54mm pin header,1,,,,,,,PCB BOM — verify current revision,"U14; 3x12 pin footprint.",PCB spreadsheet
+Flight controller PCB,BX-SH1.0 3-pin connector,1,,,BX-SH1.0-3PWT,Bossie,C18077909,LCSC,PCB BOM — verify current revision,"U16.",PCB spreadsheet
+Flight controller PCB,2.54mm female header,1,,,2.54mm female header,,,PCB BOM — verify current revision,"U17; source designator/value mismatch should be checked.",PCB spreadsheet
+Flight controller PCB,USB Type-C 16-pin connector,1,,,,,,,PCB BOM — verify current revision,"USB1.",PCB spreadsheet
+Flight controller PCB,27MHz crystal,1,,,TAXM27M4RLBCCT2T,YJX,C164042,LCSC,PCB BOM — verify current revision,"X1.",PCB spreadsheet
+Flight controller PCB,8MHz crystal,1,,,XL2EL89CSI-KPIYLC-8M,YXC,C42400161,LCSC,PCB BOM — verify current revision,"X2.",PCB spreadsheet
