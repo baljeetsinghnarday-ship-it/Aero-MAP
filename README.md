@@ -38,7 +38,7 @@ Aero-MAP is therefore not just a drone build or an AI demo. It is an attempt to 
 | Flight-controller PCB | Custom electronics design, MCU, sensors and supporting circuits |
 | ESCs and power | Electronic speed-control and battery/power subsystem design |
 | Propulsion | Motors and custom propeller design |
-| Energy | Planned 4S LiPo battery system; exact pack specifications to be documented |
+| Energy | 11.1V 5200mAh 3S LiPo reference pack; complete system compatibility remains to be verified |
 
 ## 3. Visual walkthrough
 
@@ -131,7 +131,7 @@ The intended data flow is illustrated below. The exact division of processing be
 
        CUSTOM DRONE HARDWARE
        Airframe | Phone mount | Flight controller | ESCs
-       Motors | Propellers | Power distribution | 4S LiPo
+       Motors | Propellers | Power distribution | 3S 5200mAh LiPo
 ```
 
 ### The two main perception paths
@@ -236,9 +236,7 @@ The project also includes work on custom ESC and power electronics. The reposito
 
 ### Propulsion and battery
 
-The propulsion system includes the selected motors, custom propeller design and ESC interface. A **4S LiPo battery** is the current battery-system direction. The exact battery capacity, discharge rating, connector, current budget and compatibility with the selected motors, ESCs and regulators must be recorded from the actual component choices and verified design.
-
-Do not assume that earlier component estimates are compatible with the current 4S direction without checking their ratings and datasheets.
+The propulsion system includes the selected motors, custom propeller design and ESC interface. The current BOM records an **11.1V, 5200mAh 3S LiPo battery** as the reference pack. Its exact model, discharge rating, connector, dimensions and mass still need confirmation. Do not infer compatibility with the motors, ESCs or regulators from the capacity and cell count alone; the complete electrical system requires independent review.
 
 ## 8. Repository structure
 
@@ -276,7 +274,7 @@ Aero-MAP/
 | ESC design | To be consolidated with native source and validation |
 | Airframe and phone mount | Mechanical design in progress |
 | Custom propeller | Design work in progress |
-| 4S LiPo system | Planned; exact pack and power compatibility to be verified |
+| 3S 5200mAh LiPo reference pack | Listed in BOM; exact pack and complete system compatibility to be verified |
 | Full end-to-end integration | Future milestone |
 
 Statuses should be updated when a feature is demonstrated, tested or validated. A screenshot of a design is not the same as a completed hardware test.
