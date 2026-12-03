@@ -1,23 +1,23 @@
-Subsystem,Item,Quantity,Unit price INR,Line total INR,Manufacturer part,Manufacturer,Supplier part,Supplier,Status,Notes,Source
-Propulsion,A2212 1000KV BLDC motors,4,370.52,,,,,Zbotic,Proposed,"Soldered-connector variant, includes prop adapter + X mount.",drone_bom_estimate.xlsx
-Propulsion,Orange HD 1045 ABS propellers (pairs),2,90.3,,,,,Zbotic,Proposed,"2 pairs covers a quad; 1 CW + 1 CCW per pair.",drone_bom_estimate.xlsx
-Power,Hilldow 11.1V 5200mAh 3S LiPo battery,1,2878,,,,,Robu,Verification pending,"Stand-in price: Orange 11.1V 5200mAh 40C 3S; conflicts with current 4S project requirement.",drone_bom_estimate.xlsx
-Power,XT60 PDB with 5V and 12V BEC,1,290,,,,,Robodo,Proposed; review pending,,drone_bom_estimate.xlsx
-Control,ReadyToSky F7 F722 flight controller,1,3499,,,,,Indian Hobby Center,Proposed,"Listing showed out of stock; older estimate only.",drone_bom_estimate.xlsx
-Control,SimonK 30A ESC,4,418.95,,,,,Zbotic,Proposed; review pending,"Discrete ESC estimate; confirm relationship to custom ESC design.",drone_bom_estimate.xlsx
-Communication,Raytac AN54LV-15 BLE module,1,390,,,,,DigiKey,Proposed,"Bare SMD module; shipping and duty may dominate cost.",drone_bom_estimate.xlsx
-Communication,Proteus-IV development board,1,0,,,,,Already owned,Existing / available,No purchase needed.,drone_bom_estimate.xlsx
-Charging,IMAX B4 Compact 35W 4A automatic balance charger (2–4S LiPo),1,,,,,,User-provided listing,Selected candidate — review pending,"User-selected candidate for the 4S project battery. User-reported original price: USD 93.51 (not independently verified; current price/supplier not confirmed). Verify the exact charger documentation and system compatibility with a qualified adult/electronics supervisor before any use. Supersedes legacy IMAX B3 Pro 2S/3S estimate.",User-provided product name and price
-Structure,Custom-designed frame,1,0,,,,,Printed in-house,In design,Material cost included in PLA lines in source estimate.,drone_bom_estimate.xlsx
-Structure,3D-printed landing gear (set),1,0,,,,,Printed in-house,To be printed,,drone_bom_estimate.xlsx
-Printing,Black PLA filament (spool),1,962,,,,,Aryabot,Planned,"Supplier note in source sheet says Orange ePLA black; verify description.",drone_bom_estimate.xlsx
-Printing,Orange PLA filament (spool),1,765,,,,,Robocraze,Planned,,drone_bom_estimate.xlsx
-Electrical,Wiring and connectors (set),1,712.72,,,,,Zbotic,Required,"14AWG red/black wire, connectors and heat-shrink per estimate.",drone_bom_estimate.xlsx
-Tools,Soldering iron (60W adjustable kit),1,1322,,,,,Amazon.in,Approximate budget allowance,"Estimated price; recheck before purchase.",drone_bom_estimate.xlsx
-Tools,Solder wire 60/40 1mm 50g,1,125,,,,,Robodo,Added,,drone_bom_estimate.xlsx
-Accessories,Battery straps 20cm,2,38,,,,,Robu,Planned,,drone_bom_estimate.xlsx
-Accessories,Cable ties pack of 100,1,113,,,,,FlyRobo,Planned,,drone_bom_estimate.xlsx
-Accessories,Heat-shrink tubing assorted kit,1,299,,,,,Robodo,Planned,,drone_bom_estimate.xlsx
+Subsystem,Item,Quantity,Unit price USD,Line total USD,Manufacturer part,Manufacturer,Supplier part,Supplier,Status,Notes,Source
+Propulsion,A2212 1000KV BLDC motors,4,3.98,15.94,,,,Zbotic,Proposed,"Soldered-connector variant, includes prop adapter + X mount.",drone_bom_estimate.xlsx
+Propulsion,Orange HD 1045 ABS propellers (pairs),2,0.97,1.94,,,,Zbotic,Proposed,"2 pairs covers a quad; 1 CW + 1 CCW per pair.",drone_bom_estimate.xlsx
+Power,11.1V 5200mAh 3S LiPo battery,1,30.95,30.95,,,,Robu,Verification pending,"Stand-in price: Orange 11.1V 5200mAh 40C 3S; conflicts with current 4S project requirement.",drone_bom_estimate.xlsx
+Power,XT60 PDB with 5V and 12V BEC,1,3.12,3.12,,,,Robodo,Proposed; review pending,,drone_bom_estimate.xlsx
+Control,ReadyToSky F7 F722 flight controller,1,37.62,37.62,,,,Indian Hobby Center,Proposed,"Listing showed out of stock; older estimate only.",drone_bom_estimate.xlsx
+Control,SimonK 30A ESC,4,4.50,18.02,,,,Zbotic,Proposed; review pending,"Discrete ESC estimate; confirm relationship to custom ESC design.",drone_bom_estimate.xlsx
+Communication,Raytac AN54LV-15 BLE module,1,4.19,4.19,,,,DigiKey,Proposed,"Bare SMD module; shipping and duty may dominate cost.",drone_bom_estimate.xlsx
+Communication,Proteus-IV development board,1,0.00,0.00,,,,Already owned,Existing / available,No purchase needed.,drone_bom_estimate.xlsx
+Charging,IMAX B4 Compact 35W 4A automatic balance charger (2–4S LiPo),1,93.51,93.51,,,,User-provided listing,Selected candidate — review pending,"User-selected candidate for the 4S project battery. User-provided listed price: USD 93.51 (not independently verified; current price/supplier not confirmed). Verify the exact charger documentation and system compatibility with a qualified adult/electronics supervisor before any use. Supersedes legacy IMAX B3 Pro 2S/3S estimate.",User-provided product name and price
+Structure,Custom-designed frame,1,0.00,0.00,,,,Printed in-house,In design,Material cost included in PLA lines in source estimate.,drone_bom_estimate.xlsx
+Structure,3D-printed landing gear (set),1,0.00,0.00,,,,Printed in-house,To be printed,,drone_bom_estimate.xlsx
+Printing,White PLA filament (spool),1,10.34,10.34,,,,Aryabot,Planned,"Supplier note in source sheet says Orange ePLA black; verify description.",drone_bom_estimate.xlsx
+Printing,Orange PLA filament (spool),1,8.23,8.23,,,,Robocraze,Planned,,drone_bom_estimate.xlsx
+Electrical,Wiring and connectors (set),1,7.66,7.66,,,,Zbotic,Required,"14AWG red/black wire, connectors and heat-shrink per estimate.",drone_bom_estimate.xlsx
+Tools,Soldering iron (60W adjustable kit),1,14.22,14.22,,,,Amazon.in,Approximate budget allowance,"Estimated price; recheck before purchase.",drone_bom_estimate.xlsx
+Tools,Solder wire 60/40 1mm 50g,1,1.34,1.34,,,,Robodo,Added,,drone_bom_estimate.xlsx
+Accessories,Battery straps 20cm,2,0.41,0.82,,,,Robu,Planned,,drone_bom_estimate.xlsx
+Accessories,Cable ties pack of 100,1,1.22,1.22,,,,FlyRobo,Planned,,drone_bom_estimate.xlsx
+Accessories,Heat-shrink tubing assorted kit,1,3.22,3.22,,,,Robodo,Planned,,drone_bom_estimate.xlsx
 Flight controller PCB,100nF capacitors,24,,,,,,,PCB BOM — verify current revision,"Designators C1,C2,C5,C6,C7,C8,C10,C12,C13,C16,C17,C18,C20,C21,C22,C23,C24,C25,C27,C31,C34,C38,C41,C46; C0603.",PCB spreadsheet
 Flight controller PCB,10uF capacitors,2,,,CGA0603X5R476M6R3JT,HRE,C6119831,LCSC,PCB BOM — verify current revision,"C3,C4; C0603.",PCB spreadsheet
 Flight controller PCB,2.2uF capacitors,3,,,,,,,PCB BOM — verify current revision,"C9,C14,C19; C0603.",PCB spreadsheet
