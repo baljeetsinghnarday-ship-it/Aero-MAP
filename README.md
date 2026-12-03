@@ -46,25 +46,39 @@ The following images are project progress captures. PCB screenshots are visual r
 
 ### PCB layout and electronics
 
-| Board overview | Routing and placement |
-|---|---|
-| ![PCB layout overview](docs/media/pcb-layout-overview.webp) | ![PCB routing detail](docs/media/pcb-layout-routing-detail.webp) |
+These are the uploaded KiCad board captures. They show different visual layers/views of the same board revision.
 
-| Board top view | Copper-layer view |
+| Board layout | Board top view |
 |---|---|
-| ![PCB top view](docs/media/pcb-layout-top-view.webp) | ![PCB copper view](docs/media/pcb-layout-copper-view.webp) |
+| ![PCB layout overview](docs/media/Screenshot%202026-12-01%20190857.png) | ![PCB top view](docs/media/Screenshot%202026-12-01%20190933.png) |
+
+| Copper and routing view | Additional board-layer view |
+|---|---|
+| ![PCB copper view](docs/media/Screenshot%202026-12-01%20190922.png) | ![PCB layer view](docs/media/Screenshot%202026-12-01%20190946.png) |
+
+### Schematic captures
+
+![Flight-controller schematic overview](docs/media/Screenshot%202026-11-27%20122932.png)
+
+![IMU sensor schematic detail](docs/media/Screenshot%202026-11-19%20184548.png)
+
+These screenshots are documentation snapshots only. The native KiCad project remains the source of truth for editable design data.
 
 ### LingBot-Map reconstruction and visualization
 
-![Viser progressive reconstruction viewer](docs/media/lingbot-viser-progressive-view.webp)
+![3D point-cloud reconstruction](docs/media/Screenshot%202026-12-01%20115645.png)
 
-![Viser reconstruction scene](docs/media/lingbot-viser-scene-view.webp)
+![Viser progressive reconstruction viewer showing the drive scene](docs/media/Screenshot%202026-12-01%20121145.png)
 
-![3D point-cloud reconstruction](docs/media/lingbot-3d-pointcloud.webp)
+![LingBot World reconstruction scene](docs/media/Screenshot%202026-12-01%20131123.png)
+
+![LingBot World 2 reconstruction scene](docs/media/Screenshot%202026-12-01%20131145.png)
 
 ### Android perception research: UrbanOmniDetect
 
-![UrbanOmniDetect framework overview](docs/media/urban-omni-detect-framework.webp)
+![UrbanOmniView input-source diagram excerpt from the perception research reference](docs/media/Screenshot%202026-11-15%20220031.png)
+
+This is a cropped excerpt from the supplied research diagram, not a complete framework figure.
 
 The Android detection work draws on **UrbanOmniDetect / UrbanOmniDetect-2**, a research framework presented in the supplied project reference as *“Calibration-Free View-Agnostic Monocular 3D Object Detection for Urban Scenes.”* The reference identifies the Columbia University AIDL Lab and lists the CVPR 2026 DriveX Workshop (Oral).
 
@@ -72,17 +86,13 @@ The Aero-MAP Android effort is a separate adaptation/porting effort intended to 
 
 **Upstream attribution and licensing:** the supplied reference displays an AGPL-3.0 license badge. Before redistributing adapted source code or model assets, preserve the upstream attribution, include the applicable license and notices, and review the upstream repository's exact terms. Add the canonical upstream project URL here when the source repository is finalized.
 
-### Smartphone enclosure / mounting CAD
+### Airframe CAD renders
 
-![Smartphone enclosure CAD concept](docs/media/smartphone-enclosure-cad.webp)
+| Earlier two-angle render | Later CAD render |
+|---|---|
+| ![Aero-MAP quadcopter concept, front and rear views](docs/media/Screenshot%202026-11-14%20163211.png) | ![Aero-MAP quadcopter CAD render](docs/media/Screenshot%202026-12-03%20113308.png) |
 
-This CAD image records the smartphone enclosure/case concept being explored for the phone payload. The phone is a key sensing component, so the mount/enclosure must account for camera openings, access to relevant ports and controls, retention, vibration, mass and the camera's unobstructed field of view. This image is a design reference, not evidence of a completed or flight-tested mount.
-
-### Design notes
-
-![Aero-MAP handwritten development notes](docs/media/aeromap-development-notes.webp)
-
-A snapshot of handwritten project notes is included as part of the development log. It is retained as a progress artifact; any decisions taken from it should also be transferred into the relevant subsystem documentation so they remain searchable and unambiguous.
+These images document the evolving airframe concept. They should not be interpreted as evidence of completed hardware integration or flight testing. The phone mount and camera-clearance details should be documented separately as their CAD files are added.
 
 ## 4. System architecture
 
@@ -191,7 +201,7 @@ Aero-MAP includes a custom airframe and electronics effort rather than relying o
 
 ### Mechanical design
 
-The initial drone design used as a starting point was publicly available on **Autodesk Tinkercad**. Aero-MAP should distinguish the original public reference model from the project's own adaptations, component integration, phone mounting, electronics packaging and subsequent CAD work. The original Tinkercad model's creator and exact model URL should be credited here once confirmed; the base airframe should not be presented as an entirely original design.
+The initial drone design used as a starting point was publicly available on **Tinkered**: [original public CAD model](https://app.tinkered.ai/p/97362497-e260-44c6-899c-1381870e60e6?view=cad). Aero-MAP distinguishes that starting reference from subsequent project adaptations, component integration, phone-mount planning, electronics packaging and CAD iterations. The original model creator should be credited when their name is confirmed; the base airframe should not be presented as an entirely original design.
 
 The smartphone enclosure/case is a separate CAD workstream for fitting the phone as the sensing payload.
 
