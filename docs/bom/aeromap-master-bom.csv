@@ -7,7 +7,7 @@ Control,ReadyToSky F7 F722 flight controller,1,3499,,,,,Indian Hobby Center,Prop
 Control,SimonK 30A ESC,4,418.95,,,,,Zbotic,Proposed; review pending,"Discrete ESC estimate; confirm relationship to custom ESC design.",drone_bom_estimate.xlsx
 Communication,Raytac AN54LV-15 BLE module,1,390,,,,,DigiKey,Proposed,"Bare SMD module; shipping and duty may dominate cost.",drone_bom_estimate.xlsx
 Communication,Proteus-IV development board,1,0,,,,,Already owned,Existing / available,No purchase needed.,drone_bom_estimate.xlsx
-Charging,IMAX B3 Pro 2S/3S charger,1,499,,,,,Probots,Verification pending,"Old estimate is 2S/3S only; not suitable for the stated 4S battery.",drone_bom_estimate.xlsx
+Charging,IMAX B4 Compact 35W 4A automatic balance charger (2–4S LiPo),1,,,,,,User-provided listing,Selected candidate — review pending,"User-selected candidate for the 4S project battery. User-reported original price: USD 93.51 (not independently verified; current price/supplier not confirmed). Verify the exact charger documentation and system compatibility with a qualified adult/electronics supervisor before any use. Supersedes legacy IMAX B3 Pro 2S/3S estimate.",User-provided product name and price
 Structure,Custom-designed frame,1,0,,,,,Printed in-house,In design,Material cost included in PLA lines in source estimate.,drone_bom_estimate.xlsx
 Structure,3D-printed landing gear (set),1,0,,,,,Printed in-house,To be printed,,drone_bom_estimate.xlsx
 Printing,Black PLA filament (spool),1,962,,,,,Aryabot,Planned,"Supplier note in source sheet says Orange ePLA black; verify description.",drone_bom_estimate.xlsx
