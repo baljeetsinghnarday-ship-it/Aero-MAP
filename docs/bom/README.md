@@ -17,14 +17,14 @@ The repository contains a consolidated working BOM at [aeromap-master-bom.csv](.
 8. **Camera switching:** List the cameras, switching hardware, interface, cables and connectors, and clarify whether the phone cameras are used directly.
 9. **PCB fabrication:** Board manufacturer, layer count, thickness, copper weight, finish, quantity, assembly preference, and whether shipping/import duties should be included.
 10. **Mechanical hardware:** Mounts, vibration isolation, fasteners, wire lengths/gauges, connector quantities and actual 3D-print material used.
-11. **Charger:** Provide the intended balance charger for the final 4S battery. The legacy estimate lists an IMAX B3 Pro for 2S/3S, not 4S.
+11. **Charger:** The selected candidate is the **IMAX B4 Compact 35W 4A Automatic Balance Charger (2–4S LiPo)**. The user supplied an original price of USD 93.51; current price and supplier are unconfirmed. This is a BOM candidate, not a compatibility or safety approval. Have a qualified adult/electronics supervisor review the exact manufacturer documentation and the complete battery/charger system before use. The legacy IMAX B3 Pro 2S/3S entry has been superseded.
 12. **Pricing scope:** Should the BOM include only items still to buy, or also already-owned, fabricated, donated and in-stock items? Confirm INR as the pricing currency and preferred suppliers.
 13. **Procurement state:** Mark each line planned, ordered, received, assembled or tested, with the quantity already on hand.
 
 ## Known conflicts to keep visible
 
 - **Battery:** project description says 4S; legacy estimate prices a 3S stand-in.
-- **Charger:** legacy 2S/3S charger does not match a 4S pack.
+- **Charger:** the legacy IMAX B3 Pro 2S/3S estimate is superseded by the user-selected IMAX B4 Compact 35W 4A (2–4S) candidate; final system compatibility and safety review remain pending.
 - **ESCs:** legacy discrete SimonK ESCs vs. stated custom ESC/FC work.
 - **FC PCB:** source filename calls it an early board; current revision is unconfirmed.
 - **Frame:** starting design is a public Tinkercad reference; add creator/model attribution when supplied.
