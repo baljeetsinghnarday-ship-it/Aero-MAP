@@ -309,12 +309,30 @@ This is an engineering research project, not a flight-ready aircraft. Before any
 - Follow applicable local drone regulations and appropriate supervision.
 - Do not infer flight readiness from CAD renders, successful inference or an assembled prototype.
 
-## 12. Acknowledgements and references
+## Design Files
+
+This section contains the PCB design files, 3D model exports, and CAD source files for the Aero-MAP project.
+
+### 12. PCB Source Files
+
+The flight controller PCB design is provided in KiCad format.
+
+STEP files for the modeled components and airframe are included for viewing and mechanical integration.
+
+13. CAD Source Files
+
+The original editable CAD designs can be accessed through the link below.
+
+- **CAD source:** https://a360.co/4A5wQ6C
+
+These files provide access to the underlying mechanical designs and allow further inspection and modification.
+
+## 14. Acknowledgements and references
 
 Aero-MAP builds on external software, models, datasets and engineering references. The project will credit the original Tinkercad drone model creator and link the exact public model once that URL is recorded. The Android perception work references UrbanOmniDetect / UrbanOmniDetect-2; the supplied project reference displays AGPL-3.0, so upstream attribution and license obligations must be preserved when distributing adapted code or assets.
 
 Also document the versions and sources used for LingBot-Map, YOLO/ONNX Runtime, Android camera APIs and any third-party CAD components. A public reference model is not automatically public domain; follow its stated license and attribution requirements.
 
-## 13. License
+## 15. License
 
 No repository-wide license has been selected yet. Until a license is added, the contents remain subject to their respective rights holders; public visibility does not automatically grant permission to reuse the code, designs or media.
